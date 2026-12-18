@@ -10,14 +10,13 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      - run: |
-          sudo add-apt-repository -y ppa:git-core/ppa
-          sudo apt-get update
-          sudo apt-get install -y git
-      - run: git init --object-format=sha256 .
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+      - name: Download repository archive
+        run: |
+          sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -sL "https://api.github.com/repos/${{ github.repository }}/tarball/$sha" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -o /tmp/code.tar.gz
+          tar -xzf /tmp/code.tar.gz -C "$GITHUB_WORKSPACE" --strip-components=1
       - uses: actions/setup-node@v4
         with:
           node-version: 20
