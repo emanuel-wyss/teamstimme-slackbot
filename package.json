@@ -1,0 +1,14 @@
+{
+  "name": "teamstimme",
+  "version": "1.0.0",
+  "description": "Slackbot für Team-Abstimmungen: Einfach-, Mehrfach- oder Kontingent-Auswahl mit bis zu 50 Optionen.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@slack/bolt": "^3.17.0",
+    "dotenv": "^16.4.5"
+  }
+}
