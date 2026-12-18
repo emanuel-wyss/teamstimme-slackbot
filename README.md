@@ -1,27 +1,27 @@
 # TeamStimme 🗳️
 
-Slackbot für Team-Abstimmungen direkt im Channel.
+Slack bot for team polls, right inside your channel.
 
 ![TeamStimme Logo](assets/teamstimme-logo.svg)
 
-## Funktionen
+## Features
 
-- Abstimmung per Slash-Command `/teamstimme` erstellen
-- Titel und Beschreibung frei wählbar
-- Bis zu **50 Antwortmöglichkeiten** (eine pro Zeile)
-- Drei Abstimmungsmodi:
-  - **Nur eine Antwort** pro Person
-  - **Mehrfachauswahl** (an-/abwählbar)
-  - **Begrenzte Anzahl** pro Person (z. B. Mitbringliste: max. 3 Beiträge)
-- Ergebnisse jederzeit per Klick abrufbar
+- Create a poll via the `/teamstimme` slash command
+- Custom title and description
+- Up to **50 answer options** (one per line)
+- Three voting modes:
+  - **Single choice** per person
+  - **Multiple choice** (toggle on/off)
+  - **Limited number** per person (e.g. a bring-along list: max. 3 items)
+- Results available anytime with one click
 
 ## Setup
 
-1. Slack-App auf [api.slack.com/apps](https://api.slack.com/apps) anlegen
-2. **Socket Mode** aktivieren und App-Level-Token (`xapp-...`) generieren
-3. Bot-Scopes: `commands`, `chat:write`
-4. Slash-Command `/teamstimme` anlegen
-5. `.env` aus `.env.example` befüllen:
+1. Create a Slack app at [api.slack.com/apps](https://api.slack.com/apps)
+2. Enable **Socket Mode** and generate an app-level token (`xapp-...`)
+3. Bot scopes: `commands`, `chat:write`
+4. Add the `/teamstimme` slash command
+5. Fill in `.env` based on `.env.example`:
 
 ```
 SLACK_BOT_TOKEN=xoxb-...
@@ -29,7 +29,7 @@ SLACK_SIGNING_SECRET=...
 SLACK_APP_TOKEN=xapp-...
 ```
 
-6. Starten:
+6. Start:
 
 ```bash
 npm install
@@ -38,16 +38,16 @@ npm start
 
 ## Deployment (Railway / Render)
 
-Das Repo enthält fertige Configs: `railway.json` für Railway, `render.yaml` für Render.
+The repo ships ready-made configs: `railway.json` for Railway, `render.yaml` for Render.
 
-1. Repo mit Railway oder Render verbinden
-2. Umgebungsvariablen setzen: `SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACK_APP_TOKEN`
-3. Deployen – die App hört auf dem von der Plattform gesetzten `PORT`
+1. Connect the repo to Railway or Render
+2. Set the environment variables: `SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACK_APP_TOKEN`
+3. Deploy – the app listens on the platform-provided `PORT`
 
-## Verwendung
+## Usage
 
 ```
 /teamstimme
 ```
 
-Modal ausfüllen und auf **Erstellen** klicken – die Abstimmung erscheint im Channel.
+Fill in the modal and click **Erstellen** – the poll appears in the channel.
