@@ -36,6 +36,14 @@ npm install
 npm start
 ```
 
+## Deployment (Railway / Render)
+
+Das Repo enthält fertige Configs: `railway.json` für Railway, `render.yaml` für Render.
+
+1. Repo mit Railway oder Render verbinden
+2. Umgebungsvariablen setzen: `SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACK_APP_TOKEN`
+3. Deployen – die App hört auf dem von der Plattform gesetzten `PORT`
+
 ## Verwendung
 
 ```
